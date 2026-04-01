@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Site</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero">
+        <h1>Welcome to our Trading Site</h1>
+        <p>Your success is our priority!</p>
+    </section>
+
+    <!-- Countdown Timer -->
+    <section id="countdown">
+        <h2>Launch Countdown</h2>
+        <div id="timer">00:00:00</div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section id="pricing">
+        <h2>Pricing Plans</h2>
+        <div class="card">Basic Plan</div>
+        <div class="card">Standard Plan</div>
+        <div class="card">Premium Plan</div>
+    </section>
+
+    <!-- TikTok Section -->
+    <section id="tiktok">
+        <h2>Follow Us on TikTok</h2>
+        <a href="https://tiktok.com/@yourtiktok" target="_blank">TikTok Profile</a>
+    </section>
+
+    <!-- WhatsApp Contact Link -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <a href="https://wa.me/yourwhatsapplink" target="_blank">Talk to us on WhatsApp</a>
+    </section>
+
+    <script>
+        // Countdown Timer Script
+        const countdownDate = new Date("2026-12-31T00:00:00Z").getTime();
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = hours + ":" + minutes + ":" + seconds;
+            if (distance < 0) clearInterval(timer);
+        }, 1000);
+    </script>
+</body>
+</html>
